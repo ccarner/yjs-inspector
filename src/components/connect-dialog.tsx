@@ -158,7 +158,7 @@ export function ConnectDialog({
 
               <SelectGroup>
                 <SelectLabel>Customs</SelectLabel>
-                <SelectItem value="y-websocket">y-websocket</SelectItem>
+                <SelectItem value="y-websocket">y-websocket (used for HS playground)</SelectItem>
                 <SelectItem value="hocuspocus">hocuspocus</SelectItem>
                 <SelectItem value="y-webrtc" disabled>
                   y-webrtc (coming soon)
@@ -183,7 +183,7 @@ export function ConnectDialog({
             value={url}
             disabled={!!officialDemo}
             onInput={(e) => {setUrl(e.currentTarget.value); updateConfig('connectUrl', e.currentTarget.value)}}
-            placeholder="wss://demos.yjs.dev/ws"
+            placeholder="ws://localhost:8000/ws"
             className="col-span-3"
           />
         </div>
@@ -198,7 +198,7 @@ export function ConnectDialog({
             disabled={!!officialDemo && !officialDemo.custom}
             value={room}
             onInput={(e) => {setRoom(e.currentTarget.value); updateConfig('connectRoom', e.currentTarget.value)}}
-            placeholder={provider === 'hocuspocus' ? 'can get from playground/app.vue (hardcoded). eg 019966f6-0000-0000-0000-000000000001' : "Please enter a room name"}
+            placeholder="Room name. For HS: get from playground/app.vue (hardcoded). eg 019966f6-0000-0000-0000-000000000001"
           />
         </div>
         
